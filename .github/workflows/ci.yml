@@ -1,0 +1,21 @@
+name: DevOps CI Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Descargar el código
+        uses: actions/checkout@v4
+
+      - name: 2. Validar sintaxis de Docker Compose
+        run: docker compose config
+
+      - name: 3. Probar construcción de imágenes (Build Test)
+        run: docker compose build
