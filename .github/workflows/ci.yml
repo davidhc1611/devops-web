@@ -1,4 +1,4 @@
-name: DevOps CI Pipeline
+name: DevOps CI/CD Pipeline
 
 on:
   push:
@@ -17,5 +17,17 @@ jobs:
       - name: 2. Validar sintaxis de Docker Compose
         run: docker compose config
 
-      - name: 3. Probar construcción de imágenes (Build Test)
+      - name: 3. Probar construcción de imágenes
         run: docker compose build
+
+      - name: 4. Iniciar sesión en Docker Hub
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: 5. Construir y Publicar imágenes en Docker Hub
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        run: |
+          docker compose push
