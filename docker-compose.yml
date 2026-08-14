@@ -15,7 +15,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: david61116/devops-backend:latest    # 👈 AÑADIDO: Asocia la imagen con tu Docker Hub
+    image: david61116/devops-backend:latest
     container_name: devops_backend
     restart: always
     ports:
@@ -30,9 +30,7 @@ services:
       - mysql_db
 
   frontend:
-    build:
-      context: ./frontend                       # 👈 AÑADIDO: Permite construir la imagen del frontend
-    image: david61116/devops-frontend:latest
+    image: nginx:alpine
     container_name: devops_frontend
     restart: always
     ports:
@@ -40,4 +38,4 @@ services:
     volumes:
       - ./frontend:/usr/share/nginx/html:ro
     depends_on:
-      - backend 
+      - backend
