@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-  fetch('http://localhost:3000/api/productos')
+  fetch('/api/productos')
     .then(res => res.json())
     .then(data => {
       const list = document.getElementById('product-list');
